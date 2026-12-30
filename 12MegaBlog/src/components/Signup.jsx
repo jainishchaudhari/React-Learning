@@ -18,7 +18,7 @@ function Signup() {
       const userData = await authService.createAccount(data);
       if (userData) {
         const userData = await authService.getCurrentUser();
-        if (userData) dispatch(login(userData));
+        if (userData) dispatch(login({ userData }));
         navigate("/");
       }
     } catch (error) {
@@ -66,7 +66,7 @@ function Signup() {
                 required: true,
                 validate: {
                   matchPattern: (value) =>
-                    /^\w+([.-]?\w+)*(\.\w{2,3})+$/.test(v) ||
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
                     "Email address must be a valid address",
                 },
               })}
@@ -79,10 +79,9 @@ function Signup() {
                 required: true,
               })}
             />
-            <Button
-            type="submit"
-            className="w-full"
-            >Create Account</Button>
+            <Button type="submit" className="w-full">
+              Create Account
+            </Button>
           </div>
         </form>
       </div>

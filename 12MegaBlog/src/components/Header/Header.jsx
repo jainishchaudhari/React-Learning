@@ -11,12 +11,12 @@ function Header() {
   const navItems = [
     {
       name: 'Home',
-      Slug: "/",
+      slug: "/",
       active: true
     },
     {
       name: "Login",
-      Slug: "/login",
+      slug: "/login",
       active: !authStatus
     },
     {
