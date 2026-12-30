@@ -91,7 +91,7 @@ function PostForm({ post }) {
     });
 
     return () => subscription.unsubscribe();
-  }, [watch, slugTransform, setValue]);
+  }, [watch, slugTransform, setValue, post]);
 
   return (
     <form
@@ -111,6 +111,7 @@ function PostForm({ post }) {
           label="Slug :"
           placeholder="Slug"
           className="mb-4"
+          readOnly={!!post}
           {...register("slug", { required: true })}
           onInput={(e) => {
             setValue("slug", slugTransform(e.currentTarget.value), {
