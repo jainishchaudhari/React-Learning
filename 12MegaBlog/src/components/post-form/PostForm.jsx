@@ -20,34 +20,53 @@ function PostForm({ post }) {
   const userData = useSelector((state) => state.auth.userData);
 
   const submit = async (data) => {
-    if (post) {
-      const file = data.image[0]
-        ? await appwriteService.uploadFile(data.image[0])
-        : null;
-      if (file) {
-        appwriteService.deleteFile(post.featuredImage);
-      }
-      const dbPost = await appwriteService.updatePost(post.$id, {
-        ...data,
-        featuredImage: file ? file.$id : undefined,
-      });
+    try {
+      if (post) {
+        let featuredImage = post.featuredImage;
 
-      if (dbPost) {
-        navigate(`/post/${dbPost.$id}`);
-      }
-    } else {
-      const file = await appwriteService.uploadFile(data.image[0]);
-      if (file) {
-        const fileId = file.$id;
-        data.featuredImage = fileId;
-        const dbPost = await appwriteService.createPost({
+        const file = data.image?.[0]
+          ? await appwriteService.uploadFile(data.image[0])
+          : null;
+
+        if (data.image?.[0] && !file) {
+          throw new Error("Image upload failed");
+        }
+
+        if (file) {
+          featuredImage = file.$id;
+        }
+
+        const dbPost = await appwriteService.updatePost(post.$id, {
           ...data,
-          userId: userData.$id,
+          featuredImage,
         });
+
         if (dbPost) {
+          if (file && post.featuredImage) {
+            await appwriteService.deleteFile(post.featuredImage);
+          }
+
           navigate(`/post/${dbPost.$id}`);
+        } else {
+          console.error("Post update failed");
+        }
+      } else {
+        const file = await appwriteService.uploadFile(data.image[0]);
+
+        if (file) {
+          const dbPost = await appwriteService.createPost({
+            ...data,
+            featuredImage: file.$id,
+            userId: userData.$id,
+          });
+
+          if (dbPost) {
+            navigate(`/post/${dbPost.$id}`);
+          }
         }
       }
+    } catch (error) {
+      console.error("PostForm submit error:", error);
     }
   };
 
@@ -73,7 +92,12 @@ function PostForm({ post }) {
   }, [watch, slugTransform, setValue]);
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">
+    <form
+      onSubmit={handleSubmit(submit, (errors) =>
+        console.error("Form validation errors:", errors),
+      )}
+      className="flex flex-wrap"
+    >
       <div className="w-2/3 px-2">
         <Input
           label="Title :"
