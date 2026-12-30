@@ -18,8 +18,11 @@ function Login() {
       const session = await authService.login(data);
       if (session) {
         const userData = await authService.getCurrentUser();
-        if (userData) dispatch(authLogin({ userData }));
-        navigate("/");
+
+        if (userData) {
+          dispatch(authLogin({ userData }));
+          navigate("/");
+        }
       }
     } catch (error) {
       setError(error.message);
@@ -65,7 +68,7 @@ function Login() {
               })}
             />
             <Input
-              labale="Password: "
+              label="Password: "
               placeholder="Enter your password"
               type="password"
               {...register("password", {
