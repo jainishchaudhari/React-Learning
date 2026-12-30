@@ -32,7 +32,7 @@ function Login() {
         className={`mx-auto w-full max-w-lg bg-gray-100 rounded-xl p-10 border border-black/10`}
       >
         <div className="mb-2 flex justify-center">
-          <span className="inline-block w-full max-w-[100px]">
+          <span className="inline-block w-full max-w-25">
             <Logo width="100%" />
           </span>
         </div>
@@ -48,33 +48,33 @@ function Login() {
             Sign Up
           </Link>
         </p>
-        {error && <p className= 'text-red-600 mt-8 text-center '>
-            {error}</p>}
+        {error && <p className="text-red-600 mt-8 text-center ">{error}</p>}
         <form onSubmit={handleSubmit(login)} className="mt-8">
           <div className="space-y-5">
             <Input
-            label="Email: "
-            placeholder="Enter your email"
-            type="email"
-            {...register("email", {
-              required: true,
-              validate: {
-                matchPattern: (value) => /^\w+([.-]?\w+)*(\.\w{2,3})+$/.test(v) || "Email address must be a valid address",
-              }
-            })}
+              label="Email: "
+              placeholder="Enter your email"
+              type="email"
+              {...register("email", {
+                required: true,
+                validate: {
+                  matchPattern: (value) =>
+                    /^\w+([.-]?\w+)*(\.\w{2,3})+$/.test(v) ||
+                    "Email address must be a valid address",
+                },
+              })}
             />
-            <Input 
-            labale="Password: "
-            placeholder="Enter your password"
-            type="password"
-            {...register("password", {
-              required: true,
-            })}
+            <Input
+              labale="Password: "
+              placeholder="Enter your password"
+              type="password"
+              {...register("password", {
+                required: true,
+              })}
             />
-            <Button 
-            type="submit"
-            className="w-full"
-            >Sign In</Button>  
+            <Button type="submit" className="w-full">
+              Sign In
+            </Button>
           </div>
         </form>
       </div>
