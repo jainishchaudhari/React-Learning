@@ -37,24 +37,25 @@ function Header() {
   ]
 
   return (
-    <header className='py-3 shadow bg-gray-500'>
+    <header className='py-5 shadow-sm bg-slate-100 border-b-1 border-slate-300'>
       <Container>
-        <nav className='flex'>
-          <div className='mr-4 '>
+        <nav className='flex justify-between items-center gap-4'>
+          <div>
             <Link to='/'>
               <Logo width='70px' />
             </Link>
           </div>
 
           <ul
-          className='flex ml-auto '
+          className='flex gap-4 items-center'
           >
             {navItems.map((item) => 
               item.active ? (
                 <li key={item.name}>
                   <button
                   onClick = {() => navigate(item.slug)}
-                  className='inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full'
+                  className={`text-sm font-medium inline-block px-4 py-2 transition-colors duration-200 cursor-pointer rounded-lg 
+                  ${item.slug === "/signup" || item.slug === "/add-post" ? "bg-indigo-500 text-white hover:bg-indigo-700" : "text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" }`}
                   >{item.name}</button>
                 </li>
               ) : null
